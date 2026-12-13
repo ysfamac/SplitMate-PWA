@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
-  <title>SplitMate - Akıllı Hesap Bölüştürücü</title>
+  <title>OrtakHesap</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='280' fill='%23ffffff'%3E%E2%82%BA%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -21,7 +22,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 16px; max-width: 520px; margin: 0 auto; padding-bottom: 80px; }
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    h1 { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-box { width: 36px; height: 36px; background: var(--primary-hover); color: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.25rem; }
+    h1 { font-size: 1.3rem; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
     .badge { font-size: 0.75rem; background: var(--card); padding: 4px 10px; border-radius: 999px; color: var(--muted); border: 1px solid var(--border); }
     .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 16px; border: 1px solid var(--border); }
     .card-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 12px; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -57,9 +60,12 @@
 <body>
 
   <header>
-    <div>
-      <h1>💸 SplitMate v2</h1>
-      <div style="font-size: 0.78rem; color: var(--muted);">Karma Fiş & Yuvarlamalı Hesap Bölüştürücü</div>
+    <div class="brand">
+      <div class="logo-box">₺</div>
+      <div>
+        <h1>OrtakHesap</h1>
+        <div style="font-size: 0.76rem; color: var(--muted);">Grup Harcama & Borç Bölüştürücü</div>
+      </div>
     </div>
     <button class="btn-sm btn-danger" onclick="resetAll()">Sıfırla</button>
   </header>
@@ -71,7 +77,7 @@
       <span class="badge" id="personCount">0 Kişi</span>
     </div>
     <div class="row">
-      <input type="text" id="personInput" placeholder="İsim yaz (örn: Gökhan, Marda)..." onkeypress="if(event.key==='Enter') addPerson()" />
+      <input type="text" id="personInput" placeholder="İsim yaz (örn: Gökhan, Enver)..." onkeypress="if(event.key==='Enter') addPerson()" />
       <button class="btn-primary btn-sm" onclick="addPerson()">Ekle</button>
     </div>
     <div class="chips" id="personList"></div>
@@ -103,10 +109,8 @@
       <div class="tab" id="tabExactSplit" onclick="setSplitMode('exact')">Tamamen Özel Tutar</div>
     </div>
 
-    <!-- Mod 1: Eşit -->
     <div id="equalSplitBox" class="check-grid"></div>
 
-    <!-- Mod 2: Karma Fiş (Ekstraları Düş, Kalanı Eşit Böl) -->
     <div id="hybridSplitBox" class="hidden">
       <div class="info-banner" id="hybridPreviewText">
         Kişisel ekstraları yaz; kalan tutar aşağıda seçtiğin kişilere eşit bölünür.
@@ -117,7 +121,6 @@
       <div id="hybridCommonChecks" class="check-grid"></div>
     </div>
 
-    <!-- Mod 3: Tamamen Özel -->
     <div id="exactSplitBox" class="hidden" style="margin-top: 8px;"></div>
 
     <button class="btn-primary" style="margin-top: 14px;" onclick="addExpense()">+ Harcamayı Kaydet</button>
@@ -138,7 +141,7 @@
     <div id="settlementList">
       <div style="color: var(--muted); font-size: 0.88rem;">Henüz hesaplanacak borç yok.</div>
     </div>
-    <button class="btn-outline" onclick="copyWhatsAppSummary()">📋 WhatsApp Özeti Kopyala</button>
+    <button class="btn-outline" onclick="copyWhatsAppSummary()">WhatsApp Özeti Kopyala</button>
   </div>
 
   <!-- 4. HARCAMA GEÇMİŞİ -->
